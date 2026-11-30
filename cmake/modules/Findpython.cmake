@@ -19,6 +19,7 @@
 #  PYTHON_INCLUDE_PATH - path to target python header files
 #  PYTHON_LIBRARY - path to target python dynamic library
 #  PYTHON_FLAGS - flags used to compile target python dynamic library
+
 function(__GET_PYTHON_INFO __python_executable __output_prefix __translate_path __target_system_prefix)
 
   get_filename_component("${__output_prefix}_EXECUTABLE_NAME" 
@@ -117,6 +118,39 @@ if ( PYTHON_VERSION AND PYTHON_EXECUTABLE AND PYTHON_PREFIX
   set( PYTHON_FOUND TRUE )
 else()
   find_package( PythonInterp REQUIRED )
+  find_package( Python COMPONENTS Interpreter Development )
+  message( "Python_EXECUTABLE: ${Python_EXECUTABLE}" )
+
+  # translate variables from official find_package( Python )
+  set( PYTHON_FOUND ${Python_FOUND} )
+  set( PYTHON_EXECUTABLE ${Python_EXECUTABLE}
+       CACHE STRING "Target python executable" )
+  set( PYTHON_HOST_EXECUTABLE ${Python_EXECUTABLE}
+       CACHE STRING "Host python executable" )
+  cmake_path( GET PYTHON_EXECUTABLE FILENAME PYTHON_EXECUTABLE_NAME )
+  set( PYTHON_EXECUTABLE_NAME ${PYTHON_EXECUTABLE_NAME}
+       CACHE STRING "Target python name" )
+  set( PYTHON_HOST_EXECUTABLE_NAME ${PYTHON_EXECUTABLE_NAME}
+       CACHE STRING "Host python name" )
+  set( PYTHON_INCLUDE_PATH ${Python_INCLUDE_DIRS}
+       CACHE STRING "path to target python header files" )
+  set( PYTHON_FLAGS ${Python_DEFINITIONS}
+       CACHE STRING "Python preprocessor definitions" )
+  set( PYTHON_LIBRARY ${Python_LIBRARIES}
+       CACHE STRING "python dynamic library" )
+  set( PYTHON_VERSION ${Python_VERSION}
+       CACHE STRING "Python target full version" )
+  set( PYTHON_SHORT_VERSION "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}
+       CACHE STRING 'Python target short version" )
+  set( PYTHON_HOST_VERSION ${Python_VERSION}
+       CACHE STRING "Python host full version" )
+  set( PYTHON_HOST_SHORT_VERSION "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}
+       CACHE STRING 'Python host short version" )
+
+#  PYTHON_HOST_PREFIX - path to the install directory of the python interpreter
+#  PYTHON_HOST_MODULES_PATH - path to main Python modules
+#  PYTHON_PREFIX - path to the install directory of the target python interpreter
+#  PYTHON_MODULES_PATH - path to main Python modules
 
   # Get python information for the host python interpreter
   __GET_PYTHON_INFO("${PYTHON_HOST_EXECUTABLE}" PYTHON_HOST NO "")
@@ -154,23 +188,6 @@ else()
           "${_dir}/Versions/${PYTHON_SHORT_VERSION}/lib" )
     endforeach()
   endif()
-  find_path( PYTHON_INCLUDE_PATH
-    NAMES Python.h
-    PATHS
-      "${PYTHON_PREFIX}/include"
-    PATH_SUFFIXES
-      python${PYTHON_SHORT_VERSION}m
-      python${PYTHON_SHORT_VERSION}
-    NO_DEFAULT_PATH
-  )
-  find_path( PYTHON_INCLUDE_PATH
-    NAMES Python.h
-    PATHS
-      ${PYTHON_FRAMEWORK_INCLUDES}
-      [HKEY_LOCAL_MACHINE\\SOFTWARE\\Python\\PythonCore\\${PYTHON_SHORT_VERSION}\\InstallPath]/include
-    PATH_SUFFIXES
-      python${PYTHON_SHORT_VERSION}
-  )
   mark_as_advanced( PYTHON_INCLUDE_PATH )
   
   # try to find the "python3-config" or "python2-config" program
@@ -182,8 +199,6 @@ else()
                      OUTPUT_VARIABLE _py_libs )
     string( REGEX MATCH "(python[^ ]*)" _py_main_lib "${_py_libs}" )
   endif()
-
-  find_package(PythonLibs REQUIRED)
 
   if( WIN64 )
     set( PYTHON_FLAGS MS_WIN64 CACHE STRING "Flags used to compile target python interpreter" )

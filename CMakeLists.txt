@@ -188,7 +188,8 @@ if( BRAINVISA_BVMAKER )
   BRAINVISA_PROJECT()
        
   find_package( Sphinx )
-  find_package( python )
+  cmake_policy( SET CMP0094 NEW )
+  find_package( Python COMPONENTS Interpreter developpement )
 
   BRAINVISA_GENERATE_SPHINX_DOC( "doc/sphinx"
     "share/doc/${PROJECT_NAME}-${BRAINVISA_PACKAGE_VERSION_MAJOR}.${BRAINVISA_PACKAGE_VERSION_MINOR}" USER )
@@ -209,7 +210,7 @@ if( BRAINVISA_BVMAKER )
   if( NOT DEFINED PIXI )
     add_custom_target( install-brainvisa-cmake-python-symlink
                        COMMAND if [ -n "$(BRAINVISA_INSTALL_PREFIX)" ] \; then "${CMAKE_COMMAND}" "-E" "make_directory" "$(BRAINVISA_INSTALL_PREFIX)/bin" \; else "${CMAKE_COMMAND}" "-E" "make_directory" "${CMAKE_INSTALL_PREFIX}/bin" \; fi
-                       COMMAND if [ -n "$(BRAINVISA_INSTALL_PREFIX)" ] \; then if [ \! -e "$(BRAINVISA_INSTALL_PREFIX)/bin/python" ]; then "${CMAKE_COMMAND}" "-E" "create_symlink" "${PYTHON_EXECUTABLE}" "$(BRAINVISA_INSTALL_PREFIX)/bin/python" \; fi else if [ \! -e "$(CMAKE_INSTALL_PREFIX)/bin/python" ]; then "${CMAKE_COMMAND}" "-E" "create_symlink" "${PYTHON_EXECUTABLE}" "${CMAKE_INSTALL_PREFIX}/bin/python" \; fi fi )
+                       COMMAND if [ -n "$(BRAINVISA_INSTALL_PREFIX)" ] \; then if [ \! -e "$(BRAINVISA_INSTALL_PREFIX)/bin/python" ]; then "${CMAKE_COMMAND}" "-E" "create_symlink" "${Python_EXECUTABLE}" "$(BRAINVISA_INSTALL_PREFIX)/bin/python" \; fi else if [ \! -e "$(CMAKE_INSTALL_PREFIX)/bin/python" ]; then "${CMAKE_COMMAND}" "-E" "create_symlink" "${Python_EXECUTABLE}" "${CMAKE_INSTALL_PREFIX}/bin/python" \; fi fi )
     add_dependencies( install-brainvisa-cmake install-brainvisa-cmake-python-symlink )
   endif()
 

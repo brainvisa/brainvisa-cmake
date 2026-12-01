@@ -14,9 +14,9 @@ else()
     endif (NUMPY_INCLUDE_DIR)
 
     if (NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_RUNNABLE)
-        find_package(python REQUIRED)
-        EXEC_PROGRAM ("${PYTHON_EXECUTABLE}"
-        ARGS "-c" "\"from __future__ import print_function; import numpy; print('>>BEGIN NPY CONFIG<<', numpy.get_include(), '>>END NPY CONFIG<<')\""
+        find_package(Python COMPONENTS Interpreter REQUIRED)
+        EXEC_PROGRAM ("${Python_EXECUTABLE}"
+        ARGS "-c" "\"import numpy; print('>>BEGIN NPY CONFIG<<', numpy.get_include(), '>>END NPY CONFIG<<')\""
         OUTPUT_VARIABLE NUMPY_INCLUDE_DIR_WRAPPED
         ERROR_QUIET
         RETURN_VALUE NUMPY_NOT_FOUND)
@@ -38,7 +38,7 @@ else()
             set (NUMPY_FOUND TRUE)
             set (NUMPY_INCLUDE_DIR "${NUMPY_INCLUDE_DIR}" CACHE STRING "Numpy include path")
             
-            EXEC_PROGRAM ("${PYTHON_EXECUTABLE}"
+            EXEC_PROGRAM ("${P_EXECUTABLE}"
                 ARGS "-c" "\"from __future__ import print_function; import numpy; print('>>BEGIN NPY CONFIG<<', numpy.version.version, '>>END NPY CONFIG<<')\""
                 OUTPUT_VARIABLE NUMPY_VERSION_WRAPPED)
             string( REGEX MATCH ">>BEGIN NPY CONFIG<<.(.*).>>END NPY CONFIG<<"

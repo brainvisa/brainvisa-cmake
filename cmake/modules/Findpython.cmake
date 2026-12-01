@@ -119,7 +119,6 @@ if ( PYTHON_VERSION AND PYTHON_EXECUTABLE AND PYTHON_PREFIX
 else()
   find_package( PythonInterp REQUIRED )
   find_package( Python COMPONENTS Interpreter Development )
-  message( "Python_EXECUTABLE: ${Python_EXECUTABLE}" )
 
   # translate variables from official find_package( Python )
   set( PYTHON_FOUND ${Python_FOUND} )

@@ -140,8 +140,8 @@ else()
        CACHE STRING "python dynamic library" )
   set( PYTHON_VERSION ${Python_VERSION}
        CACHE STRING "Python target full version" )
-  set( PYTHON_SHORT_VERSION "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}
-       CACHE STRING 'Python target short version" )
+  set( PYTHON_SHORT_VERSION "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}"
+       CACHE STRING "Python target short version" )
   set( PYTHON_HOST_VERSION ${Python_VERSION}
        CACHE STRING "Python host full version" )
   set( PYTHON_HOST_SHORT_VERSION "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}

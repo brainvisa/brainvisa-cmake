@@ -98,8 +98,18 @@ if sip6:
         sip_dirs = sip_project['tool']['sip']['project']['sip-include-dirs']
         in_date = most_recent_modif(sip_dirs)
         out_date = most_recent_modif([outdir])
-        if out_date is not None and out_date >= in_date:
-            print('All output files are more recent than input files: cancel generation')
+        # if all files are newer *and* the required outputs exist
+        if out_date is not None and out_date >= in_date \
+                and osp.exists(osp.join(
+                    outdir,
+                    f'sip{sip_project["tool"]["sip"]["metadata"]["name"]}'
+                    'part0.cpp')):
+            print('All output files are more recent than input files: '
+                  'cancel generation')
+            # print('sip_project:', sip_project)
+            # print('cwd:', os.getcwd())
+            # print('outdir:', outdir)
+            # print('dates:', in_date, out_date)
             sys.exit(0)
     tdir = tempfile.mkdtemp()
     old_dir = shutil.copytree(outdir, osp.join(tdir, 'sip'), symlinks=True,

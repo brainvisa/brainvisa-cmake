@@ -14,6 +14,7 @@ else()
     endif (NUMPY_INCLUDE_DIR)
 
     if (NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_RUNNABLE)
+        cmake_policy( SET CMP0094 NEW )
         find_package(Python COMPONENTS Interpreter REQUIRED)
         EXEC_PROGRAM ("${Python_EXECUTABLE}"
         ARGS "-c" "\"import numpy; print('>>BEGIN NPY CONFIG<<', numpy.get_include(), '>>END NPY CONFIG<<')\""

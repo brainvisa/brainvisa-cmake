@@ -48,6 +48,8 @@ else( SIP_VERSION )
     endif()
   
     if( SIP_EXECUTABLE )
+
+      cmake_policy( SET CMP0094 NEW )
       find_package( Python REQUIRED )
       if(CMAKE_CROSSCOMPILING AND WIN32)
         find_package(Wine)

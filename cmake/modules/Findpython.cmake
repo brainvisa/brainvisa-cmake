@@ -118,6 +118,7 @@ if ( PYTHON_VERSION AND PYTHON_EXECUTABLE AND PYTHON_PREFIX
   set( PYTHON_FOUND TRUE )
 else()
   find_package( PythonInterp REQUIRED )
+  cmake_policy( SET CMP0094 NEW )
   find_package( Python COMPONENTS Interpreter Development )
 
   # translate variables from official find_package( Python )

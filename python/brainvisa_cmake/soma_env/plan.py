@@ -447,7 +447,7 @@ def web(
         cmd = ["pixi", "run", "bv_maker"]
         subprocess.check_call(cmd)
         cmd = ["pixi", "run", web_scr,
-               "brainvisa@brainvisa.info:/var/www/html/brainvisa.info"]
+               "brainvisa@brainvisa.info:/brainvisa.info"]
         subprocess.check_call(cmd)
 
     finally:
